@@ -1,0 +1,14 @@
+You must install visual studio installer and choose desktop development with c++  -> vs_BuildTools.exe -> Desktop Development with c++
+for convinience add to path:C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Auxiliary\Build\vcvars64.bat 
+
+1.run: vcvars64.bat("C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Auxiliary\Build\vcvars64.bat") in cmd or cmder
+2.Compile resources(in the rc files you define the icons for the apps) :
+rc hotspotON.rc , this will produce   : hotspotON.res
+rc hotspotOFF.rc , this will produce   : hotspotOFF.res
+
+3.Compile main apps with their .res files :
+
+cl /O2 /Ot /MT /EHsc /std:c++latest /Oi /GL /Fo"out\\" hotspotON.cpp hotspotON.res /link /LTCG /MANIFEST:EMBED /SUBSYSTEM:WINDOWS /ENTRY:WinMainCRTStartup /DYNAMICBASE /NXCOMPAT /OPT:REF /OPT:ICF WindowsApp.lib RuntimeObject.lib /OUT:out\hotspotOn.exe
+
+
+cl /O2 /Ot /MT /EHsc /std:c++latest /Oi /GL hotspotOFF.cpp hotspotOFF.res /link /LTCG /MANIFEST:EMBED /SUBSYSTEM:WINDOWS /ENTRY:WinMainCRTStartup /DYNAMICBASE /NXCOMPAT /OPT:REF /OPT:ICF WindowsApp.lib RuntimeObject.lib /OUT:out\hotspotOff.exe
